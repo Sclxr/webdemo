@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh N Clean | Mobile Car Detailing</title>
+<meta name="description" content="Fresh N Clean delivers premium mobile detailing. Interior detailing, paint correction, ceramic coating & gloss restoration — we come to you.">
+<meta name="keywords" content="mobile detailing, interior detailing, ceramic coating, paint correction, car detailing">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ───── RESET & VARIABLES ───── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --black: #0a0a0a;
+  --charcoal: #141414;
+  --card: #1a1a1a;
+  --card-hover: #222;
+  --silver: #b0b0b0;
+  --silver-light: #d4d4d4;
+  --white: #f0f0f0;
+  --accent: #dc1c1c;
+  --accent-glow: rgba(220, 28, 28, .25);
+  --accent-dark: #b81414;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: .3s cubic-bezier(.4,0,.2,1);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--silver);
+  line-height: 1.7;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ───── UTILITY ───── */
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+.section-pad { padding: 100px 0; }
+.section-label {
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: block;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--white);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--silver);
+  max-width: 560px;
+  line-height: 1.75;
+}
+.section-header { margin-bottom: 60px; }
+.section-header.center { text-align: center; }
+.section-header.center .section-subtitle { margin: 0 auto; }
+
+/* ───── BUTTONS ───── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: .95rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: .3px;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 24px var(--accent-glow);
+}
+.btn-primary:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px var(--accent-glow);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(255,255,255,.2);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(220,28,28,.06);
+}
+
+/* ───── ANIMATIONS ───── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate { opacity: 0; animation: fadeUp .7s ease forwards; }
+.animate-d1 { animation-delay: .1s; }
+.animate-d2 { animation-delay: .2s; }
+.animate-d3 { animation-delay: .3s; }
+.animate-d4 { animation-delay: .4s; }
+.animate-d5 { animation-delay: .5s; }
+.animate-d6 { animation-delay: .6s; }
+
+/* ───── HEADER ───── */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 16px 0;
+  transition: var(--transition);
+  background: rgba(10,10,10,.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+.header.scrolled {
+  padding: 10px 0;
+  background: rgba(10,10,10,.92);
+  border-bottom-color: rgba(255,255,255,.06);
+}
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--silver);
+  transition: var(--transition);
+  letter-spacing: .3px;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--accent) !important;
+  color: #fff !important;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 600 !important;
+}
+.nav-cta:hover { background: var(--accent-dark) !important; }
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 1001;
+}
+.menu-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  transition: var(--transition);
+  border-radius: 2px;
+}
+.mobile-nav {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,10,.98);
+  backdrop-filter: blur(30px);
+  z-index: 999;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+.mobile-nav.open { opacity: 1; pointer-events: all; }
+.mobile-nav a {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--white);
+  transition: var(--transition);
+}
+.mobile-nav a:hover { color: var(--accent); }
+
+/* ───── HERO ───── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.35) contrast(1.1);
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,.4) 0%, rgba(10,10,10,.85) 80%, var(--black) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 80px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(220,28,28,.1);
+  border: 1px solid rgba(220,28,28,.25);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 28px;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: float 2s ease-in-out infinite;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.05;
+  margin-bottom: 24px;
+  max-width: 700px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--accent), #f43f3f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--silver-light);
+  max-width: 520px;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--white);
+}
+.hero-stat-label {
+  font-size: .82rem;
+  color: var(--silver);
+  margin-top: 2px;
+  letter-spacing: .3px;
+}
+
+/* ───── SERVICES ───── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.service-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.05);
+  border-radius: var(--radius);
+  padding: 40px 32px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+.service-card:hover {
+  background: var(--card-hover);
+  border-color: rgba(220,28,28,.15);
+  transform: translateY(-4px);
+}
+.service-card:hover::before { opacity: 1; }
+.service-icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(220,28,28,.08);
+  border: 1px solid rgba(220,28,28,.15);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 24px;
+  color: var(--accent);
+}
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.service-card p {
+  font-size: .92rem;
+  line-height: 1.75;
+}
+
+/* ───── PACKAGES ───── */
+.packages { background: var(--charcoal); }
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+.package-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius);
+  padding: 44px 36px;
+  transition: var(--transition);
+  position: relative;
+}
+.package-card.featured {
+  border-color: rgba(220,28,28,.3);
+  box-shadow: 0 0 60px rgba(220,28,28,.08);
+}
+.package-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 50px;
+}
+.package-card:hover { transform: translateY(-4px); }
+.package-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.package-price {
+  font-size: .95rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+.package-list { margin-bottom: 32px; }
+.package-list li {
+  padding: 8px 0;
+  font-size: .9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+.package-list li:last-child { border-bottom: none; }
+.package-list li::before {
+  content: '✓';
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.package-card .btn { width: 100%; justify-content: center; }
+
+/* ───── BEFORE & AFTER ───── */
+.ba-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 28px;
+}
+.ba-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.05);
+  transition: var(--transition);
+}
+.ba-card:hover { transform: translateY(-4px); border-color: rgba(220,28,28,.15); }
+.ba-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+}
+.ba-images img { width: 100%; height: 220px; object-fit: cover; }
+.ba-label {
+  position: absolute;
+  bottom: 10px;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: rgba(10,10,10,.8);
+  color: var(--white);
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+.ba-label.before { left: 10px; }
+.ba-label.after { right: 10px; }
+.ba-divider {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+.ba-info { padding: 24px 28px; }
+.ba-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.ba-info p { font-size: .88rem; }
+
+/* ───── REVIEWS ───── */
+.reviews { background: var(--charcoal); }
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+.review-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.05);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  transition: var(--transition);
+}
+.review-card:hover { border-color: rgba(220,28,28,.15); transform: translateY(-2px); }
+.review-stars {
+  color: #fbbf24;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.review-text {
+  font-size: .95rem;
+  line-height: 1.8;
+  color: var(--silver-light);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.review-author {
+  font-weight: 600;
+  color: var(--white);
+  font-size: .9rem;
+}
+.review-vehicle {
+  font-size: .8rem;
+  color: var(--silver);
+  margin-top: 2px;
+}
+
+/* ───── SERVICE AREA ───── */
+.area-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.area-text .section-subtitle { max-width: 100%; margin-bottom: 32px; }
+.area-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+.area-list li {
+  font-size: .9rem;
+  color: var(--silver-light);
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.area-list li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.area-image {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.area-image img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.area-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(220,28,28,.15);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+/* ───── BOOKING ───── */
+.booking { background: var(--charcoal); }
+.booking-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.booking-info { padding-top: 10px; }
+.booking-info .section-subtitle { max-width: 100%; margin-bottom: 32px; }
+.booking-perks { margin-bottom: 32px; }
+.booking-perks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+}
+.perk-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(220,28,28,.08);
+  border: 1px solid rgba(220,28,28,.15);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.perk-text strong { color: var(--white); display: block; margin-bottom: 2px; font-size: .92rem; }
+.perk-text span { font-size: .85rem; }
+.booking-phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  background: rgba(220,28,28,.06);
+  border: 1px solid rgba(220,28,28,.15);
+  border-radius: var(--radius);
+}
+.booking-phone-num {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--white);
+}
+.booking-phone-label { font-size: .82rem; color: var(--silver); }
+.booking-form-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius);
+  padding: 40px;
+}
+.booking-form-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--silver-light);
+  margin-bottom: 6px;
+  letter-spacing: .3px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 16px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-sm);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  transition: var(--transition);
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b0b0b0' fill='none' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.form-group select option { background: var(--charcoal); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.booking-form-card .btn { width: 100%; justify-content: center; margin-top: 8px; padding: 16px; font-size: 1rem; }
+
+/* ───── FOOTER ───── */
+.footer {
+  padding: 60px 0 120px;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--white);
+}
+.footer-logo span { color: var(--accent); }
+.footer-links { display: flex; gap: 28px; }
+.footer-links a { font-size: .85rem; color: var(--silver); transition: var(--transition); }
+.footer-links a:hover { color: var(--accent); }
+.footer-copy { font-size: .8rem; color: rgba(255,255,255,.3); width: 100%; text-align: center; margin-top: 40px; }
+
+/* ───── MOBILE BOTTOM BAR ───── */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(10,10,10,.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 10px 16px;
+  z-index: 1000;
+  display: none;
+}
+.bottom-bar-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.bottom-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 0;
+  border-radius: var(--radius-sm);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  transition: var(--transition);
+  color: var(--silver-light);
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.06);
+}
+.bottom-btn:hover, .bottom-btn:active { background: rgba(220,28,28,.1); border-color: rgba(220,28,28,.25); color: var(--accent); }
+.bottom-btn.accent-btn {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.bottom-btn.accent-btn:hover { background: var(--accent-dark); }
+.bottom-btn svg { width: 20px; height: 20px; }
+
+/* ───── RESPONSIVE ───── */
+@media (max-width: 1024px) {
+  .area-content, .booking-wrap { grid-template-columns: 1fr; gap: 40px; }
+  .area-image { order: -1; }
+  .area-image img { height: 300px; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .menu-toggle { display: flex; }
+  .mobile-nav { display: flex; }
+  .bottom-bar { display: block; }
+  .hero h1 { font-size: clamp(2.2rem, 9vw, 3.5rem); }
+  .hero-stats { gap: 28px; flex-wrap: wrap; }
+  .hero-stat-num { font-size: 1.6rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .packages-grid { grid-template-columns: 1fr; }
+  .ba-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .section-pad { padding: 70px 0; }
+  .footer { padding-bottom: 100px; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; flex-wrap: wrap; }
+  .booking-form-card { padding: 28px 24px; }
+}
+@media (max-width: 480px) {
+  .ba-images img { height: 160px; }
+  .area-list { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="#" class="logo">Fresh N <span>Clean</span></a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#before-after">Results</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#area">Service Area</a>
+      <a href="#book" class="nav-cta">Book Now</a>
+    </nav>
+    <div class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#packages" onclick="closeMenu()">Packages</a>
+  <a href="#before-after" onclick="closeMenu()">Results</a>
+  <a href="#reviews" onclick="closeMenu()">Reviews</a>
+  <a href="#area" onclick="closeMenu()">Service Area</a>
+  <a href="#book" onclick="closeMenu()">Book Now</a>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=80" alt="Premium mobile car detailing" loading="eager">
+  </div>
+  <div class="container hero-content">
+    <div class="hero-badge animate">Professional Mobile Detailing</div>
+    <h1 class="animate animate-d1">Your car deserves to look <em>brand new</em></h1>
+    <p class="hero-sub animate animate-d2">We bring full-service mobile detailing to your driveway. Gloss restoration, interior revival, ceramic protection — done right, every time.</p>
+    <div class="hero-buttons animate animate-d3">
+      <a href="#book" class="btn btn-primary">Book Your Detail</a>
+      <a href="tel:5853569583" class="btn btn-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (585) 356-9583
+      </a>
+    </div>
+    <div class="hero-stats animate animate-d4">
+      <div><div class="hero-stat-num">2,500+</div><div class="hero-stat-label">Vehicles Detailed</div></div>
+      <div><div class="hero-stat-num">4.9★</div><div class="hero-stat-label">Google Rating</div></div>
+      <div><div class="hero-stat-num">5 Yrs</div><div class="hero-stat-label">Experience</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SERVICES ═══════ -->
+<section class="section-pad" id="services">
+  <div class="container">
+    <div class="section-header center animate">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Every Detail, Handled</h2>
+      <p class="section-subtitle">From daily drivers to weekend exotics — we match the right process to every surface, every time.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card animate animate-d1">
+        <div class="service-icon">✦</div>
+        <h3>Interior Detailing</h3>
+        <p>Deep extraction, leather conditioning, dash and console restoration. We return your cabin to that like-new feel — no shortcuts.</p>
+      </div>
+      <div class="service-card animate animate-d2">
+        <div class="service-icon">◆</div>
+        <h3>Exterior Wash & Decon</h3>
+        <p>Two-bucket hand wash, clay bar decontamination, and iron fallout removal. Your paint, stripped of everything it doesn't need.</p>
+      </div>
+      <div class="service-card animate animate-d3">
+        <div class="service-icon">⬡</div>
+        <h3>Paint Correction</h3>
+        <p>Single-stage and multi-stage machine polishing that removes swirl marks, scratches, and oxidation. Real gloss restoration, not just a wax cover-up.</p>
+      </div>
+      <div class="service-card animate animate-d4">
+        <div class="service-icon">◈</div>
+        <h3>Ceramic Coating</h3>
+        <p>Professional-grade SiO2 coating that delivers 2–5 years of hydrophobic protection. A protected finish that repels water, UV, and contaminants.</p>
+      </div>
+      <div class="service-card animate animate-d5">
+        <div class="service-icon">▣</div>
+        <h3>Engine Bay Cleaning</h3>
+        <p>Safe, thorough engine degreasing and dressing. Ideal before a sale, show, or just because you want everything right under the hood.</p>
+      </div>
+      <div class="service-card animate animate-d6">
+        <div class="service-icon">⊕</div>
+        <h3>Headlight Restoration</h3>
+        <p>Wet-sanding and polishing that brings yellowed, hazy headlights back to factory clarity. Better visibility, better looks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PACKAGES ═══════ -->
+<section class="packages section-pad" id="packages">
+  <div class="container">
+    <div class="section-header center animate">
+      <span class="section-label">Packages</span>
+      <h2 class="section-title">Pick Your Level</h2>
+      <p class="section-subtitle">Three tiers built for different needs. Every package includes a full hand wash and tire dressing.</p>
+    </div>
+    <div class="packages-grid">
+      <div class="package-card animate animate-d1">
+        <div class="package-name">Essential</div>
+        <div class="package-price">Starting at $149</div>
+        <ul class="package-list">
+          <li>Full exterior hand wash & dry</li>
+          <li>Interior vacuum & wipe-down</li>
+          <li>Window cleaning (in & out)</li>
+          <li>Tire & wheel cleaning + dressing</li>
+          <li>Air freshener treatment</li>
+        </ul>
+        <a href="#book" class="btn btn-outline">Book Essential</a>
+      </div>
+      <div class="package-card featured animate animate-d2">
+        <div class="package-badge">Most Popular</div>
+        <div class="package-name">Signature</div>
+        <div class="package-price">Starting at $279</div>
+        <ul class="package-list">
+          <li>Everything in Essential</li>
+          <li>Clay bar decontamination</li>
+          <li>Deep interior extraction</li>
+          <li>Leather cleaning & conditioning</li>
+          <li>One-step paint polish</li>
+          <li>Spray sealant protection</li>
+        </ul>
+        <a href="#book" class="btn btn-primary">Book Signature</a>
+      </div>
+      <div class="package-card animate animate-d3">
+        <div class="package-name">Prestige</div>
+        <div class="package-price">Starting at $479</div>
+        <ul class="package-list">
+          <li>Everything in Signature</li>
+          <li>Multi-stage paint correction</li>
+          <li>Ceramic coating (1-year)</li>
+          <li>Engine bay detail</li>
+          <li>Headlight restoration</li>
+          <li>Trim & plastic restoration</li>
+        </ul>
+        <a href="#book" class="btn btn-outline">Book Prestige</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ BEFORE & AFTER ═══════ -->
+<section class="section-pad" id="before-after">
+  <div class="container">
+    <div class="section-header center animate">
+      <span class="section-label">Results</span>
+      <h2 class="section-title">Before & After</h2>
+      <p class="section-subtitle">Real work on real vehicles. No filters, no tricks — just proper technique and the right products.</p>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-card animate animate-d1">
+        <div class="ba-images">
+          <img src="https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=600&q=80" alt="Before interior detailing">
+          <img src="https://images.unsplash.com/photo-1603553329474-99f95f35394f?w=600&q=80" alt="After interior detailing">
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <div class="ba-divider"></div>
+        </div>
+        <div class="ba-info">
+          <h3>Full Interior Revival</h3>
+          <p>Deep extraction, leather reconditioning, and dash restoration on a daily-driven SUV.</p>
+        </div>
+      </div>
+      <div class="ba-card animate animate-d2">
+        <div class="ba-images">
+          <img src="https://images.unsplash.com/photo-1520340356584-f9321a2a9cce?w=600&q=80" alt="Before paint correction">
+          <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=600&q=80" alt="After paint correction">
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <div class="ba-divider"></div>
+        </div>
+        <div class="ba-info">
+          <h3>Paint Correction + Ceramic</h3>
+          <p>Two-stage polish to remove years of swirl marks, sealed with a 2-year ceramic coating.</p>
+        </div>
+      </div>
+      <div class="ba-card animate animate-d3">
+        <div class="ba-images">
+          <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=600&q=80" alt="Before full detail">
+          <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&q=80" alt="After full detail">
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <div class="ba-divider"></div>
+        </div>
+        <div class="ba-info">
+          <h3>Prestige Full Detail</h3>
+          <p>Complete interior and exterior transformation — engine bay included. Ready for the showroom.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ REVIEWS ═══════ -->
+<section class="reviews section-pad" id="reviews">
+  <div class="container">
+    <div class="section-header center animate">
+      <span class="section-label">Reviews</span>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <p class="section-subtitle">We let the work and the reviews do the talking. Here's what drivers think.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card animate animate-d1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"My Tahoe had two years of kid damage — crushed goldfish, stained seats, the works. Fresh N Clean made it look better than when I bought it. Absolutely worth every dollar."</p>
+        <div class="review-author">Marcus T.</div>
+        <div class="review-vehicle">2022 Chevrolet Tahoe · Signature Package</div>
+      </div>
+      <div class="review-card animate animate-d2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I've tried three detailers. Fresh N Clean is the only one I trust with my M4. The paint correction was flawless — zero holograms, mirror finish. They know what they're doing."</p>
+        <div class="review-author">David R.</div>
+        <div class="review-vehicle">2023 BMW M4 · Prestige Package</div>
+      </div>
+      <div class="review-card animate animate-d3">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"They came to my office and had my car done by lunch. Easy to book, great communication, and the ceramic coating still beads water perfectly six months later."</p>
+        <div class="review-author">Sarah L.</div>
+        <div class="review-vehicle">2021 Tesla Model 3 · Ceramic Coating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SERVICE AREA ═══════ -->
+<section class="section-pad" id="area">
+  <div class="container">
+    <div class="area-content">
+      <div class="area-text animate">
+        <span class="section-label">Service Area</span>
+        <h2 class="section-title">We Come to You</h2>
+        <p class="section-subtitle">Fresh N Clean is fully mobile. We bring our own water, power, and equipment — all you need is a shaded spot or a garage. We service the surrounding areas within a 30-mile radius.</p>
+        <ul class="area-list">
+          <li>Rochester</li>
+          <li>Henrietta</li>
+          <li>Pittsford</li>
+          <li>Victor</li>
+          <li>Webster</li>
+          <li>Fairport</li>
+          <li>Penfield</li>
+          <li>Brighton</li>
+          <li>Greece</li>
+          <li>Irondequoit</li>
+          <li>Spencerport</li>
+          <li>Brockport</li>
+        </ul>
+      </div>
+      <div class="area-image animate animate-d2">
+        <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=800&q=80" alt="Mobile car detailing service">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ BOOKING ═══════ -->
+<section class="booking section-pad" id="book">
+  <div class="container">
+    <div class="booking-wrap">
+      <div class="booking-info animate">
+        <span class="section-label">Book Now</span>
+        <h2 class="section-title">Let's Get Your Car Right</h2>
+        <p class="section-subtitle">Fill out the form and we'll confirm your appointment within a few hours. Same-week availability for most services.</p>
+        <ul class="booking-perks">
+          <li>
+            <div class="perk-icon">📍</div>
+            <div class="perk-text"><strong>Fully Mobile</strong><span>We come to your home, office, or wherever you need us.</span></div>
+          </li>
+          <li>
+            <div class="perk-icon">⏱</div>
+            <div class="perk-text"><strong>Fast Turnaround</strong><span>Most details completed in 2–5 hours depending on the package.</span></div>
+          </li>
+          <li>
+            <div class="perk-icon">🛡</div>
+            <div class="perk-text"><strong>Satisfaction Guaranteed</strong><span>Not happy? We'll come back and make it right at no extra cost.</span></div>
+          </li>
+        </ul>
+        <a href="tel:5853569583" class="booking-phone">
+          <div>
+            <div class="booking-phone-label">Call or text us directly</div>
+            <div class="booking-phone-num">(585) 356-9583</div>
+          </div>
+        </a>
+      </div>
+      <div class="booking-form-card animate animate-d2">
+        <h3>Request a Detail</h3>
+        <form id="bookingForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="John Smith" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(585) 555-0000" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="john@email.com" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vehicle">Vehicle (Year / Make / Model)</label>
+              <input type="text" id="vehicle" name="vehicle" placeholder="2023 Ford F-150" required>
+            </div>
+            <div class="form-group">
+              <label for="package">Package</label>
+              <select id="package" name="package" required>
+                <option value="" disabled selected>Select a package</option>
+                <option value="essential">Essential — $149+</option>
+                <option value="signature">Signature — $279+</option>
+                <option value="prestige">Prestige — $479+</option>
+                <option value="custom">Custom / Not Sure</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="notes">Additional Notes (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Pet hair, heavy stains, specific concerns…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Booking Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Fresh N <span>Clean</span></div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#before-after">Results</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#area">Service Area</a>
+        <a href="#book">Book Now</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Fresh N Clean. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ MOBILE BOTTOM BAR ═══════ -->
+<div class="bottom-bar">
+  <div class="bottom-bar-inner">
+    <a href="tel:5853569583" class="bottom-btn">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call
+    </a>
+    <a href="sms:5853569583" class="bottom-btn">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Text
+    </a>
+    <a href="#book" class="bottom-btn accent-btn">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Book Now
+    </a>
+  </div>
+</div>
+
+<script>
+// Header scroll
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Mobile menu
+const menuToggle = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+menuToggle.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+  document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+});
+function closeMenu() {
+  mobileNav.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Intersection Observer for scroll animations
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -40px 0px' };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+document.querySelectorAll('.animate').forEach(el => {
+  el.style.animationPlayState = 'paused';
+  observer.observe(el);
+});
+
+// Form submit handler
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const original = btn.textContent;
+  btn.textContent = '✓ Request Sent!';
+  btn.style.background = '#16a34a';
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+
+// Set min date to today
+const dateInput = document.getElementById('date');
+if (dateInput) {
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+}
+</script>
+</body>
+</html>
